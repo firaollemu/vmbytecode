@@ -11,8 +11,7 @@ obj/
 *.exe
 *.out
 *.app
-mitscript
-mitscript-debug
+
 
 # Libraries
 *.a
