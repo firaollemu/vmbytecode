@@ -1,0 +1,19 @@
+x = false;
+
+y = 0;
+
+while (x == true) {
+    y = y + 1;
+
+    if (y == 10) {
+
+        x = false;
+        y = 1;
+    }
+}
+
+if (y == 1) {
+    if (x == false) {
+        return "SUCCESS!";
+    }
+}

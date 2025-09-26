@@ -36,7 +36,7 @@ void cli_parse_internal(Command &c, int argc, char **argv) {
 
   std::string subcommand = argv[1];
 
-  if (subcommand == "scan") {
+  if (subcommand == "scan" || subcommand == "lex") {
     kind = CommandKind::SCAN;
   } else if (subcommand == "parse") {
     kind = CommandKind::PARSE;

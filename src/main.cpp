@@ -1,8 +1,7 @@
 #include "cli.hpp"
 
-#include "bytecode/parser.hpp"
-#include "bytecode/prettyprinter.hpp"
-
+#include "mitscript/lexer.hpp"
+#include "mitscript/parser.hpp"
 #include <iostream>
 
 static std::string read_istream(std::istream &is) {
@@ -17,28 +16,55 @@ int main(int argc, char **argv) {
   std::string input_filename = command.input_filename;
   std::string output_filename = command.output_filename;
 
-  // TODO: Remove this debug print
-  std::cout << "Input filename: " << input_filename << "\n"
-            << "Input file contents: " << contents << "\n"
-            << "Output filename: " << output_filename << "\n";
-
   switch (command.kind) {
-  case CommandKind::SCAN:
-    std::cerr << "Error: Scan command not yet implemented" << std::endl;
+  case CommandKind::SCAN: {
+    auto tokens = mitscript::lex(contents);
+    for (const auto &token : tokens) {
+        if (token.kind == mitscript::TokenKind::EOF_TOKEN) continue;
+        std::cout << token.start_line << " ";
+        switch (token.kind)
+        {
+        case mitscript::TokenKind::INTLITERAL:
+          std::cout << "INTLITERAL " << token.text << "\n"; break;
+        case mitscript::TokenKind::STRINGLITERAL:
+          std::cout << "STRINGLITERAL " << token.text << "\n"; break;
+        case mitscript::TokenKind::BOOLEANLITERAL:
+          std::cout << "BOOLEANLITERAL " << token.text << "\n"; break;
+        case mitscript::TokenKind::IDENTIFIER:
+          std::cout << "IDENTIFIER " << token.text << "\n"; break;
+        default:
+          std::cout << token.text << "\n"; break;
+        }
+    }
     break;
-  case CommandKind::PARSE:
-    std::cerr << "Error: Parse command not yet implemented" << std::endl;
-    break;
-  case CommandKind::COMPILE:
+  }
+  case CommandKind::PARSE: {
+    auto tokens = mitscript::lex(contents);
+    mitscript::ParseResult res = mitscript::parse_program(tokens);
+    
+    if (!res.ok) {
+      std::cerr << "Parse error"
+                << (res.error.empty() ? "" : ": " + res.error) << "\n";
+      return 1;
+    }
+    
+    return 0;
+   
+  }
+  case CommandKind::COMPILE: {
     std::cerr << "Error: Compile command not yet implemented" << std::endl;
     break;
-  case CommandKind::INTERPRET:
+  }
+  case CommandKind::INTERPRET: {
     std::cerr << "Error: Interpret command not yet implemented" << std::endl;
     break;
+  }
   case CommandKind::VM: {
-    auto bytecode = bytecode::parse(contents);
-    bytecode::prettyprint(bytecode, *command.output_stream);
-    break;
+    // auto bytec = bytecode::parse(contents);
+    // bytecode::prettyprint(bytec, *command.output_stream);
+    // break;
+    std::cerr << "Error: VM not built in this configuration.\n";
+    return 1;
   }
   }
 

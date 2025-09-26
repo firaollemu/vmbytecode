@@ -12,7 +12,18 @@ set(CMAKE_CXX_FLAGS_RELEASE "${COMMON_CXX_FLAGS} -O3 -DNDEBUG")
 set(CMAKE_CXX_FLAGS_DEBUG "${COMMON_CXX_FLAGS} -g -O0 -DDEBUG -fsanitize=address -fsanitize=undefined")
 set(CMAKE_EXE_LINKER_FLAGS_DEBUG "-fsanitize=address -fsanitize=undefined")
 
-file(GLOB_RECURSE SOURCES "src/*.cpp")
+# file(GLOB_RECURSE SOURCES "src/*.cpp")
+
+set(SOURCES
+    src/main.cpp
+    src/cli.cpp
+
+    src/mitscript/lexer.cpp
+    src/mitscript/parser.cpp
+    src/mitscript/astprinter.cpp
+    # src/bytecode/parser.cpp
+    # src/bytecode/prettyprinter.cpp
+)
 
 include_directories(src)
 

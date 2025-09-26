@@ -1,0 +1,3 @@
+detail = {name: "Firaol"; age: 22;};
+detail.name = "No one";
+detail.age = 0;

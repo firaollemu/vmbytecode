@@ -4,73 +4,77 @@
 
 namespace bytecode {
 
-enum class TokenKind {
-  // Literals
-  INT,
-  STRING,
-  IDENTIFIER,
-
-  // Keywords
-  NONE,
-  TRUE,
-  FALSE,
-  FUNCTION,
-  FUNCTIONS,
-  CONSTANTS,
-  PARAMETER_COUNT,
-  LOCAL_VARS,
-  LOCAL_REF_VARS,
-  FREE_VARS,
-  NAMES,
-  INSTRUCTIONS,
-
-  // Bytecode instruction mnemonics
-  LOAD_CONST,
-  LOAD_FUNC,
-  LOAD_LOCAL,
-  STORE_LOCAL,
-  LOAD_GLOBAL,
-  STORE_GLOBAL,
-  PUSH_REF,
-  LOAD_REF,
-  STORE_REF,
-  ALLOC_RECORD,
-  FIELD_LOAD,
-  FIELD_STORE,
-  INDEX_LOAD,
-  INDEX_STORE,
-  ALLOC_CLOSURE,
-  CALL,
-  RETURN,
-  ADD,
-  SUB,
-  MUL,
-  DIV,
-  NEG,
-  GT,
-  GEQ,
-  EQ,
-  AND,
-  OR,
-  NOT,
-  GOTO,
-  IF,
-  DUP,
-  SWAP,
-  POP,
-
-  LBRACE,
-  RBRACE,
-  LBRACKET,
-  RBRACKET,
-  LPAREN,
-  RPAREN,
-  COMMA,
-  ASSIGN,
-
-  EOF_TOKEN
-};
-
+  enum class TokenKind {
+    // Literals
+    INT,
+    STRING,
+    IDENTIFIER,
+   
+   
+    // Keywords
+    NONE,
+    TRUE,
+    FALSE,
+    FUNCTION,
+    FUNCTIONS,
+    CONSTANTS,
+    PARAMETER_COUNT,
+    LOCAL_VARS,
+    LOCAL_REF_VARS,
+    FREE_VARS,
+    NAMES,
+    INSTRUCTIONS,
+   
+   
+    // Bytecode instruction mnemonics
+    LOAD_CONST,
+    LOAD_FUNC,
+    LOAD_LOCAL,
+    STORE_LOCAL,
+    LOAD_GLOBAL,
+    STORE_GLOBAL,
+    PUSH_REF,
+    LOAD_REF,
+    STORE_REF,
+    ALLOC_RECORD,
+    FIELD_LOAD,
+    FIELD_STORE,
+    INDEX_LOAD,
+    INDEX_STORE,
+    ALLOC_CLOSURE,
+    CALL,
+    RETURN,
+    ADD,
+    SUB,
+    MUL,
+    DIV,
+    NEG,
+    GT,
+    GEQ,
+    EQ,
+    AND,
+    OR,
+    NOT,
+    GOTO,
+    IF,
+    DUP,
+    SWAP,
+    POP,
+   
+   
+    LBRACE,
+    RBRACE,
+    LBRACKET,
+    RBRACKET,
+    LPAREN,
+    RPAREN,
+    COMMA,
+    ASSIGN,
+   
+   
+    EOF_TOKEN
+   };
+   
 struct Token {
   TokenKind kind;
   std::string text;

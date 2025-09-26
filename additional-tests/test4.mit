@@ -1,0 +1,7 @@
+
+
+addOne = fun(x) {
+    return x + 1;
+};
+
+two = addOne(1);

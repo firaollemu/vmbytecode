@@ -1,0 +1,14 @@
+x = 1;
+y = 2;
+
+
+
+
+if (x == y & y == x) {
+    return "YES";
+} else {
+    while (x == y) {
+        x = x - y;
+    }
+}
+

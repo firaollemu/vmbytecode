@@ -1,0 +1,12 @@
+name = fun(detail) {
+    return detail.name;
+};
+
+
+
+
+
+
+x = name("fira");
+
+
